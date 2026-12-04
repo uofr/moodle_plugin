@@ -69,10 +69,12 @@ class kaltura_archive_tab implements renderable, templatable {
             $searchparam = '%' . $DB->sql_like_escape($this->search) . '%';
             $namelike    = $DB->sql_like('entry_name', ':searchname', false, true);
             $tagslike    = $DB->sql_like('tags', ':searchtags', false, true);
+            $idlike      = $DB->sql_like('entry_id', ':searchid', false, true);
 
-            $where .= " AND ({$namelike} OR {$tagslike})";
+            $where .= " AND ({$namelike} OR {$tagslike} OR {$idlike})";
             $params['searchname'] = $searchparam;
             $params['searchtags'] = $searchparam;
+            $params['searchid']   = $searchparam;
         }
 
         $countsql = "SELECT COUNT(*) FROM {local_kaltura_archive} WHERE " . $where;

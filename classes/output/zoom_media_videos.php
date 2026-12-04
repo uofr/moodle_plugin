@@ -59,8 +59,15 @@ class zoom_media_videos implements \renderable, \templatable {
 				
 				$yqr_tz = new DateTimeZone('America/Regina');
 				
-				$video['klastplayed'] = date('M j Y, g:i A',$krecord->lastplayed);
-				$video['klastplayed_friendly'] = self::get_relative_time(date('Y-m-d\TH:i:s\Z',$krecord->lastplayed));
+				// 0 = never played on Kaltura (and videos migrated from My Media have
+				// no play history), not 1 January 1970.
+				if (!empty($krecord->lastplayed)) {
+					$video['klastplayed'] = date('M j Y, g:i A',$krecord->lastplayed);
+					$video['klastplayed_friendly'] = self::get_relative_time(date('Y-m-d\TH:i:s\Z',$krecord->lastplayed));
+				} else {
+					$video['klastplayed'] = '';
+					$video['klastplayed_friendly'] = get_string('never');
+				}
 				
 				$video['kcreated'] = date('M j Y, g:i A',$krecord->created);
 				$video['kcreated_friendly'] = self::get_relative_time(date('Y-m-d\TH:i:s\Z',$krecord->created));

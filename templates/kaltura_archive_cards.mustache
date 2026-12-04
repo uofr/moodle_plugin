@@ -59,6 +59,7 @@
                     {{title}}
                 </h6>
                 <div class="text-muted small" style="font-size: 0.8rem; line-height: 1.4;">
+                    <div><strong>Entry ID:</strong> <code class="text-muted" style="user-select: all;" title="Kaltura entry ID">{{entryid}}</code></div>
                     <div><strong>Created:</strong> {{timecreated}}</div>
                     <div><strong>Modified:</strong> {{timemodified}}</div>
                     {{#filesize}}<div><strong>Size:</strong> {{filesize}}</div>{{/filesize}}
@@ -96,7 +97,7 @@
                         </button>
                     {{/needs_migration}}
                     <span class="badge {{migration_badge}} ml-2 text-truncate migrate-zoom-status{{^migration_label}} d-none{{/migration_label}}"
-                          style="max-width: 9rem;" title="{{migration_title}}"
+                          style="max-width: 11rem;" title="{{migration_title}}"
                           data-entryid="{{entryid}}" data-state="{{migration_state}}"><i class="fa {{migration_icon}} mr-1 migrate-zoom-icon" aria-hidden="true"></i><span class="migrate-zoom-label">{{migration_label}}</span></span>
                 {{/is_ready}}
                 
